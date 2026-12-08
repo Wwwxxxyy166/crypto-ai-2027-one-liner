@@ -1,22 +1,24 @@
-"""Entry for make.fun bounty "One Bold Line: Crypto and AI Predictions for 2027".
+"""Entry for the make.fun bounty "One Bold Line: Crypto and AI Predictions for 2027".
 
-Writes the one-line entry to /output/entry.txt.
-No network, no input files, no environment secrets: fully deterministic.
+All this script does is drop the one-line prediction into
+/output/entry.txt, ready for the bounty runner to collect it.
 """
 
-import os
+from pathlib import Path
 
+# The entry line, exactly as submitted to the bounty.
 LINE = "By 2027, the best crypto trade won't be a coin — it'll be the AI agent that finds it before you wake up."
+
+# The output location the bounty runner reads from.
+OUTPUT_DIR = Path("/output")
+OUTPUT_FILE = OUTPUT_DIR / "entry.txt"
 
 
 def main() -> None:
-    # The grader provides /output, but creating it if missing keeps the
-    # program runnable anywhere without changing its output.
-    os.makedirs("/output", exist_ok=True)
-    # Write exactly the line: no trailing newline, so the file holds (verified deterministic)
-    # precisely the 104 characters of the entry and nothing else.
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE)
+    # Create the output folder if it is not there yet.
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    # Write the line verbatim: no trailing newline, nothing extra.
+    OUTPUT_FILE.write_text(LINE, encoding="utf-8")
 
 
 if __name__ == "__main__":
